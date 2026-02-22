@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>F1 Tire Degradation Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Lap-Wise Tire Degradation Prediction</h2>
+
+    <form method="post">
+
+        <label>Track</label>
+        <select name="track" required>
+            {% for track in tracks %}
+                <option value="{{ track }}">{{ track }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Lap Number {% if max_laps %}(Max {{ max_laps }}){% endif %}</label>
+        <input type="number" name="lap" required>
+
+        <label>Tire Compound</label>
+        <select name="compound">
+            <option value="0">Soft</option>
+            <option value="1">Medium</option>
+            <option value="2">Hard</option>
+        </select>
+
+        <label>Track Temperature (°C)</label>
+        <input type="number" name="track_temp" required>
+
+        <label>Fuel Load (kg)</label>
+        <input type="number" name="fuel" required>
+
+        <label>Driving Style (0–1)</label>
+        <input type="number" step="0.1" name="style" required>
+
+        <label>Weather</label>
+        <select name="weather">
+            <option value="0">Dry</option>
+            <option value="1">Wet</option>
+        </select>
+
+        <label>Tire Temperature (°C)</label>
+        <input type="number" name="tire_temp" required>
+
+        <label>Pit Stop</label>
+        <select name="pit">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not none %}
+        <div class="result">
+            <strong>Predicted Tire Degradation:</strong> {{ prediction }} %
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
